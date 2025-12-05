@@ -341,7 +341,7 @@ static bool check_missing_real(const char *name, bool missing)
 #define CHECK_MISSING_REAL(name) \
   check_missing_real(#name, (NULL == real_##name))
 
-static pthread_once_t initialized_once_control = PTHREAD_ONCE_INIT;
+// static pthread_once_t initialized_once_control = PTHREAD_ONCE_INIT;
 
 /* prototypes */
 static int    fake_gettimeofday(struct timeval *tv);
@@ -715,12 +715,17 @@ static void ft_shm_destroy(void)
   }
 }
 
-static pthread_once_t ft_shm_initialized_once_control = PTHREAD_ONCE_INIT;
+// static pthread_once_t ft_shm_initialized_once_control = PTHREAD_ONCE_INIT;
 
 static void ft_shm_really_init (void);
 static void ft_shm_init (void)
 {
-  pthread_once(&ft_shm_initialized_once_control, ft_shm_really_init);
+  // pthread_once(&ft_shm_initialized_once_control, ft_shm_really_init);
+  static int initialized = 0;
+  if (!initialized) {
+    initialized = 1;
+    ft_shm_really_init();
+  }
 }
 
 static void ft_shm_really_init (void)
@@ -3257,7 +3262,12 @@ static void ftpl_really_init(void)
 }
 
 inline static void ftpl_init(void) {
-  pthread_once(&initialized_once_control, ftpl_really_init);
+  // pthread_once(&initialized_once_control, ftpl_really_init);
+  static int initialized = 0;
+  if (!initialized) {
+    initialized = 1;
+    ftpl_really_init();
+  }
 }
 
 void *ft_dlvsym(void *handle, const char *symbol, const char *version,
